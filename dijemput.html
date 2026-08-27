@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amanah Bank - Dijemput</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f6f4ea;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CONTAINER ── */
+    .app-screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background-color: #f6f4ea;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── HEADER GREEN BACKDROP ── */
+    .header-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: clamp(190px, 42vh, 230px);
+      background-color: #2d6a19;
+      z-index: 1;
+    }
+
+    /* ── TOP BAR ── */
+    .header-bar {
+      position: relative;
+      z-index: 10;
+      padding: clamp(16px, 4.5vw, 22px) clamp(16px, 5vw, 24px) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: clamp(20px, 5.5vw, 24px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 50%;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.9);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .header-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: clamp(18.5px, 5vw, 21px);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+    }
+
+    .header-placeholder {
+      width: 36px;
+      height: 36px;
+      visibility: hidden;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      padding: clamp(16px, 4vw, 20px) clamp(16px, 4.5vw, 22px) clamp(24px, 6vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    /* ── LOCATION MAP CARD ── */
+    .location-card {
+      background-color: #f7f6f2;
+      border-radius: 14px;
+      border: 1px solid #dedbd2;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 2px;
+    }
+
+    /* Yellow/Lime Header Band */
+    .card-header-band {
+      background-color: #badb18;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-header-band i {
+      color: #111111;
+      font-size: 16px;
+    }
+
+    .card-header-title {
+      color: #111111;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.1px;
+    }
+
+    /* Map Graphic */
+    .map-frame {
+      width: 100%;
+      height: 175px;
+      position: relative;
+      overflow: hidden;
+      background-color: #e5e3df;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Location Text Info */
+    .location-info {
+      padding: 14px 14px 16px 14px;
+      background-color: #f7f6f2;
+    }
+
+    .location-name {
+      font-size: clamp(17px, 4.6vw, 19.5px);
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.25;
+      margin-bottom: 5px;
+    }
+
+    .location-address {
+      font-size: clamp(11.5px, 3.1vw, 12.8px);
+      font-weight: 500;
+      color: #4a4a4a;
+      line-height: 1.45;
+    }
+
+    /* ── FORM INPUTS ── */
+    .form-group {
+      width: 100%;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: clamp(12px, 3.4vw, 15px) 16px;
+      background-color: #ededeb;
+      border: 1.2px solid #dedbd2;
+      border-radius: 10px;
+      font-size: clamp(14px, 3.8vw, 15.5px);
+      color: #1a1a1a;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: #2d6a19;
+      background-color: #ffffff;
+    }
+
+    .input-field::placeholder {
+      color: #4a4a4a;
+      font-weight: 500;
+    }
+
+    /* ── ACTION BUTTONS ── */
+    .btn-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: clamp(14px, 4vw, 16px);
+      background-color: #2e6e14;
+      color: #ffffff;
+      font-size: clamp(14.5px, 4vw, 16px);
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      text-align: center;
+    }
+
+    .btn-primary:active {
+      background-color: #23540f;
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: clamp(13px, 3.8vw, 15px);
+      background-color: #ededed;
+      color: #1a1a1a;
+      font-size: clamp(14.5px, 4vw, 16px);
+      font-weight: 600;
+      border: 1px solid #dedbd2;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-secondary:active {
+      background-color: #dedede;
+      transform: scale(0.98);
+    }
+
+    /* ── MODAL JADWAL ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 24px 20px 32px;
+      box-shadow: 0 -6px 26px rgba(0,0,0,0.2);
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #888888;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-30px);
+      background-color: #1f4213;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-screen">
+
+    <!-- Green Top Backdrop -->
+    <div class="header-backdrop"></div>
+
+    <!-- Top Bar -->
+    <header class="header-bar">
+      <button class="back-btn" onclick="window.location.href='unggah_foto.html'" aria-label="Kembali">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <h1 class="header-title">Dijemput</h1>
+      <div class="header-placeholder"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Location Card -->
+      <div class="location-card">
+        <!-- Top Yellow-Lime Band -->
+        <div class="card-header-band">
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="card-header-title">Lokasi Kamu</span>
+        </div>
+
+        <!-- Map Graphic Frame -->
+        <div class="map-frame">
+          <svg class="map-svg" viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Map Land Background -->
+            <rect width="420" height="200" fill="#f2efe9" />
+
+            <!-- Building Blocks -->
+            <rect x="25" y="10" width="70" height="50" rx="4" fill="#ebe7df" stroke="#ded8cd" />
+            <rect x="110" y="8" width="85" height="52" rx="4" fill="#ebe7df" stroke="#ded8cd" />
+            <rect x="210" y="8" width="105" height="55" rx="4" fill="#ebe7df" stroke="#ded8cd" />
+            <rect x="330" y="8" width="80" height="55" rx="4" fill="#ebe7df" stroke="#ded8cd" />
+
+            <!-- Middle Building Blocks (SCBD Google Area) -->
+            <rect x="20" y="80" width="70" height="60" rx="4" fill="#ebe7df" stroke="#ded8cd" />
+            <rect x="105" y="80" width="80" height="60" rx="4" fill="#f7f5ef" stroke="#d5cebe" />
+            <!-- Google Indonesia Building Footprint -->
+            <rect x="200" y="75" width="125" height="75" rx="6" fill="#fdfbf5" stroke="#badb18" stroke-width="1.5" />
+            <rect x="340" y="80" width="70" height="60" rx="4" fill="#ebe7df" stroke="#ded8cd" />
+
+            <!-- Roads / Streets (Light Blue/Grey) -->
+            <!-- Horizontal main road -->
+            <path d="M0 68 L420 68" stroke="#ffffff" stroke-width="14" />
+            <path d="M0 68 L420 68" stroke="#dcd7cd" stroke-width="1" />
+
+            <path d="M0 158 L420 158" stroke="#ffffff" stroke-width="14" />
+            <path d="M0 158 L420 158" stroke="#dcd7cd" stroke-width="1" />
+
+            <!-- Vertical roads -->
+            <path d="M98 0 L98 200" stroke="#ffffff" stroke-width="12" />
+            <path d="M192 0 L192 200" stroke="#ffffff" stroke-width="12" />
+            <path d="M330 0 L330 200" stroke="#ffffff" stroke-width="12" />
+
+            <!-- Roundabout / Intersection Curve -->
+            <circle cx="60" cy="68" r="16" fill="#f2efe9" stroke="#ffffff" stroke-width="8" />
+
+            <!-- POI Badges / Labels -->
+            <circle cx="48" cy="142" r="6" fill="#3b82f6" opacity="0.6" />
+            <text x="58" y="145" font-size="7.5" font-family="sans-serif" fill="#666666" font-weight="600">Jakarta</text>
+
+            <circle cx="65" cy="85" r="6" fill="#64748b" opacity="0.6" />
+            <text x="75" y="88" font-size="7.5" font-family="sans-serif" fill="#666666">PT Reckitt</text>
+
+            <circle cx="128" cy="85" r="6" fill="#64748b" opacity="0.6" />
+            <text x="138" y="88" font-size="7.5" font-family="sans-serif" fill="#666666">Revenue Tower</text>
+
+            <circle cx="230" cy="88" r="6" fill="#9333ea" opacity="0.7" />
+            <text x="240" y="91" font-size="8" font-family="sans-serif" fill="#666666" font-weight="600">SCBD Park</text>
+
+            <circle cx="360" cy="115" r="6" fill="#64748b" opacity="0.6" />
+            <text x="370" y="118" font-size="7.5" font-family="sans-serif" fill="#666666">The H</text>
+
+            <text x="10" y="185" font-size="7.5" font-family="sans-serif" fill="#777777">Residence 8 @Senopati</text>
+            <text x="215" y="172" font-size="7.5" font-family="sans-serif" fill="#777777" transform="rotate(90 215 172)">Jl. Tulodong Atas</text>
+
+            <!-- Google Indonesia Center Label -->
+            <text x="212" y="118" font-size="8.5" font-family="sans-serif" fill="#d92b3a" font-weight="700">Google Indonesia</text>
+
+            <!-- RED MAP PIN on Google Indonesia -->
+            <g transform="translate(198, 92)">
+              <ellipse cx="10" cy="22" rx="4" ry="2" fill="#000000" opacity="0.25" />
+              <path d="M10 22 C10 22 2 13 2 8 C2 3.6 5.6 0 10 0 C14.4 0 18 3.6 18 8 C18 13 10 22 10 22 Z" fill="#e53935" />
+              <circle cx="10" cy="8" r="3.5" fill="#ffffff" />
+            </g>
+
+            <!-- Google Maps Badge on bottom right -->
+            <g transform="translate(315, 168)">
+              <rect width="90" height="22" rx="4" fill="#badb18" />
+              <text x="45" y="15" font-size="9" font-family="sans-serif" font-weight="700" fill="#111111" text-anchor="middle">📍 Google Maps</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Location Info Text -->
+        <div class="location-info">
+          <h2 class="location-name">Google Indonesia</h2>
+          <p class="location-address">
+            Pacific Century Place Tower Level 45 SCBD Lot 10, Jl. Jenderal Sudirman No.53, RT.5/RW.3, Senayan, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12190
+          </p>
+        </div>
+      </div>
+
+      <!-- Form Inputs -->
+      <div class="form-group">
+        <input class="input-field" type="tel" id="inputHp" placeholder="Nomor Handphone" value="087788088052" />
+      </div>
+
+      <div class="form-group">
+        <input class="input-field" type="text" id="inputRtRw" placeholder="RT / RW" value="RT 05 / RW 03" />
+      </div>
+
+      <div class="form-group">
+        <input class="input-field" type="text" id="inputKelurahan" placeholder="Kelurahan" value="Senayan" />
+      </div>
+
+      <div class="form-group">
+        <input class="input-field" type="text" id="inputKecamatan" placeholder="Kecamatan" value="Kebayoran Baru" />
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-actions">
+        <button class="btn-primary" onclick="openJadwalModal()">Atur Jadwal</button>
+        <button class="btn-secondary" onclick="window.location.href='unggah_foto.html'">Batal</button>
+      </div>
+
+    </main>
+
+    <!-- Schedule Modal -->
+    <div class="modal-backdrop" id="jadwalModal" onclick="closeJadwalModal(event)">
+      <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 class="modal-title">Pilih Waktu Penjemputan</h3>
+          <button class="modal-close-btn" onclick="closeJadwalModal()" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 13px; font-weight: 600; color: #444; display: block; margin-bottom: 6px;">Tanggal Penjemputan</label>
+          <input class="input-field" type="date" id="tglJemput" value="2026-08-28" />
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label style="font-size: 13px; font-weight: 600; color: #444; display: block; margin-bottom: 6px;">Jam Penjemputan</label>
+          <select class="input-field" id="jamJemput">
+            <option value="09:00 - 11:00">Pagi (09:00 - 11:00 WIB)</option>
+            <option value="13:00 - 15:00">Siang (13:00 - 15:00 WIB)</option>
+            <option value="15:00 - 17:00">Sore (15:00 - 17:00 WIB)</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" onclick="confirmJemput()">Konfirmasi Jadwal</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <i class="fa-solid fa-circle-check" style="color: #badb18;"></i>
+      <span id="toastMsg">Jadwal penjemputan berhasil dibuat!</span>
+    </div>
+
+  </div><!-- /app-screen -->
+
+  <script>
+    function openJadwalModal() {
+      document.getElementById('jadwalModal').classList.add('show');
+    }
+
+    function closeJadwalModal(event) {
+      document.getElementById('jadwalModal').classList.remove('show');
+    }
+
+    function confirmJemput() {
+      closeJadwalModal();
+      showToast('Permintaan penjemputan sampah berhasil dibuat!');
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 1500);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>

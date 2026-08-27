@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amanah Bank - Emas</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f6f4ea;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CONTAINER ── */
+    .app-screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background-color: #f6f4ea;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── TOP HEADER SECTION ── */
+    .header-wrapper {
+      position: relative;
+      background-color: #2d6a19;
+      padding-top: clamp(16px, 4.5vw, 22px);
+      padding-bottom: clamp(28px, 6vw, 36px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 5vw, 24px);
+      position: relative;
+      margin-bottom: clamp(14px, 3.5vw, 18px);
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: clamp(20px, 5.5vw, 24px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 50%;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      z-index: 2;
+    }
+
+    .back-btn:active {
+      transform: scale(0.9);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .header-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: clamp(18.5px, 5vw, 21px);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+    }
+
+    .top-bar-placeholder {
+      width: 36px;
+      height: 36px;
+      visibility: hidden;
+    }
+
+    /* ── GOLD BANNER CARD ── */
+    .gold-banner-card {
+      width: clamp(220px, 62vw, 270px);
+      aspect-ratio: 1 / 1.05;
+      background-color: #badb18;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .gold-banner-title {
+      font-size: clamp(13.5px, 3.8vw, 15px);
+      font-weight: 700;
+      color: #1a420b;
+      margin-bottom: 2px;
+    }
+
+    .gold-banner-amount {
+      font-size: clamp(24px, 6.8vw, 30px);
+      font-weight: 800;
+      color: #1a420b;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+
+    .gold-ingot-svg {
+      width: 48%;
+      height: auto;
+      display: block;
+      margin-top: auto;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Watermark in background of gold card */
+    .card-watermark {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .wave-bg-container {
+      position: absolute;
+      bottom: -28px;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wave-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      padding: clamp(22px, 5.5vw, 28px) clamp(16px, 4.5vw, 22px) clamp(24px, 6vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* ── CARD: HARGA EMAS KAMU ── */
+    .gold-price-card {
+      background-color: #f0f0ee;
+      border: 1.2px solid #dedbd2;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .gold-price-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gold-price-label {
+      font-size: clamp(12.5px, 3.4vw, 14px);
+      font-weight: 600;
+      color: #333333;
+    }
+
+    .gold-price-value-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gold-price-main {
+      font-size: clamp(16px, 4.5vw, 19px);
+      font-weight: 800;
+      color: #111111;
+    }
+
+    .gain-pill {
+      background-color: #badb18;
+      color: #1a420b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .edit-btn {
+      background: none;
+      border: none;
+      color: #333333;
+      font-size: clamp(22px, 6vw, 26px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .edit-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* ── CARD: GRAFIK EMAS ── */
+    .chart-card {
+      background-color: #f0f0ee;
+      border: 1.2px solid #dedbd2;
+      border-radius: 14px;
+      padding: 14px 16px 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-title {
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .chart-frame {
+      width: 100%;
+      height: 140px;
+      position: relative;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ── BOTTOM PRICE INDICATORS ROW ── */
+    .price-indicators-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .gold-market-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gold-market-label {
+      font-size: clamp(10.5px, 2.8vw, 12px);
+      color: #444444;
+      font-weight: 600;
+    }
+
+    .gold-market-val {
+      font-size: clamp(13px, 3.6vw, 15.5px);
+      font-weight: 800;
+      color: #111111;
+    }
+
+    .indicator-pill-grey {
+      background-color: #e5e5e2;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: clamp(9.5px, 2.6vw, 11px);
+      font-weight: 600;
+      color: #333333;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .indicator-pill-green {
+      background-color: #2e6e14;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: clamp(9.5px, 2.6vw, 11px);
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* ── BRAND LOGO AT BOTTOM ── */
+    .brand-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 16px;
+      margin-top: auto;
+    }
+
+    .brand-icon-svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: clamp(15px, 4.2vw, 17px);
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      font-size: clamp(9px, 2.5vw, 10.5px);
+      color: #555555;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-screen">
+
+    <!-- ── TOP HEADER SECTION ── -->
+    <header class="header-wrapper">
+      
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <button class="back-btn" onclick="window.location.href='tabungan.html'" aria-label="Kembali ke Tabungan">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <h1 class="header-title">Emas</h1>
+        <div class="top-bar-placeholder"></div>
+      </div>
+
+      <!-- Lime-Yellow Gold Banner Card -->
+      <div class="gold-banner-card">
+        <!-- Watermark -->
+        <svg class="card-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="140" cy="80" r="50" fill="#2d6a19" />
+          <path d="M40 180 C80 120 160 120 190 60 Z" fill="#2d6a19" />
+        </svg>
+
+        <span class="gold-banner-title">Total Emas</span>
+        <span class="gold-banner-amount">0,500gr</span>
+
+        <!-- Gold Ingot Vector -->
+        <svg class="gold-ingot-svg" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ingot Base Border -->
+          <rect x="5" y="5" width="90" height="120" rx="14" fill="#d9942a" stroke="#8a5309" stroke-width="4" />
+          <rect x="10" y="10" width="80" height="110" rx="10" fill="#f0b443" />
+          
+          <!-- Ingot Top Seal/Pentagon Stamp -->
+          <polygon points="50,18 70,30 62,50 38,50 30,30" fill="#d9942a" />
+          <polygon points="50,22 66,32 60,46 40,46 34,32" fill="#f5c767" />
+
+          <!-- Gold Text Mark -->
+          <text x="50" y="70" font-family="sans-serif" font-weight="900" font-size="12" fill="#8a5309" text-anchor="middle" letter-spacing="0.5">FINE</text>
+          <text x="50" y="84" font-family="sans-serif" font-weight="900" font-size="12" fill="#8a5309" text-anchor="middle" letter-spacing="0.5">GOLD</text>
+          <text x="50" y="98" font-family="sans-serif" font-weight="800" font-size="9" fill="#8a5309" text-anchor="middle">999.9</text>
+          <text x="50" y="112" font-family="sans-serif" font-weight="700" font-size="9" fill="#8a5309" text-anchor="middle">100 g</text>
+        </svg>
+      </div>
+
+      <!-- Bottom Curve SVG -->
+      <div class="wave-bg-container">
+        <svg class="wave-svg" viewBox="0 0 500 50" preserveAspectRatio="none">
+          <path d="M0,0 L500,0 Q250,45 0,0 Z" fill="#2d6a19" />
+        </svg>
+      </div>
+
+    </header><!-- /header-wrapper -->
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+
+      <!-- Card 1: Harga Emas Kamu -->
+      <div class="gold-price-card">
+        <div class="gold-price-left">
+          <span class="gold-price-label">Harga Emas Kamu</span>
+          <div class="gold-price-value-row">
+            <span class="gold-price-main">Rp. 1.421.000</span>
+            <span class="gain-pill">
+              <i class="fa-solid fa-caret-up"></i>
+              <span>Rp. 121.213 (9,21%)</span>
+            </span>
+          </div>
+        </div>
+        <button class="edit-btn" onclick="alert('Ubah target emas')" aria-label="Edit Emas">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#222222" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Card 2: Grafik Emas -->
+      <div class="chart-card">
+        <span class="chart-title">Grafik Emas</span>
+        <div class="chart-frame">
+          <svg class="chart-svg" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid Lines -->
+            <line x1="0" y1="20" x2="380" y2="20" stroke="#dedbd2" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="0" y1="60" x2="380" y2="60" stroke="#dedbd2" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="0" y1="100" x2="380" y2="100" stroke="#dedbd2" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Chart Area Gradient Fill -->
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#badb18" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#badb18" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Fill Area -->
+            <path d="M10 95 Q60 110 110 75 T210 55 T310 35 L370 25 L370 135 L10 135 Z" fill="url(#chartGrad)" />
+
+            <!-- Trend Line -->
+            <path d="M10 95 Q60 110 110 75 T210 55 T310 35 L370 25" stroke="#2d6a19" stroke-width="3.5" stroke-linecap="round" fill="none" />
+
+            <!-- Highlight Peak Dot -->
+            <circle cx="370" cy="25" r="5" fill="#badb18" stroke="#2d6a19" stroke-width="2.5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Price Indicators Row -->
+      <div class="price-indicators-row">
+        <div class="gold-market-col">
+          <span class="gold-market-label">Harga Emas</span>
+          <span class="gold-market-val">Rp. 2.750.000/gr</span>
+        </div>
+
+        <div class="indicator-pill-grey">
+          Harga Emas<br /><strong>Rp.1.394.000/gr</strong>
+        </div>
+
+        <div class="indicator-pill-green">
+          Harga Emas<br /><strong>Rp.1.394.000/gr</strong>
+        </div>
+      </div>
+
+      <!-- Brand Logo at Bottom -->
+      <footer class="brand-footer">
+        <svg class="brand-icon-svg" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(10,5) scale(0.7)">
+            <path d="M50,145 C25,125 8,82 22,38 C36,12 78,7 104,28 C128,48 135,97 115,128 C95,153 72,155 50,145 Z" fill="#2e5a00"/>
+            <line x1="60" y1="138" x2="106" y2="32" stroke="#1a3a00" stroke-width="4" stroke-linecap="round"/>
+            <line x1="70" y1="118" x2="42" y2="85" stroke="#1a3a00" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="79" y1="99" x2="50" y2="68" stroke="#1a3a00" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(75,12) scale(0.7)">
+            <ellipse cx="38" cy="72" rx="38" ry="28" fill="#badb18"/>
+            <circle cx="68" cy="52" r="20" fill="#badb18"/>
+            <path d="M86,54 L98,52 L86,58 Z" fill="#cca030"/>
+            <circle cx="70" cy="49" r="3" fill="#2e5a00"/>
+            <circle cx="70" cy="49" r="1.2" fill="#111"/>
+          </g>
+          <g transform="translate(42,32) scale(0.7)">
+            <path d="M35,130 C12,110 -2,68 12,30 C26,5 68,0 92,20 C116,42 120,90 100,120 C82,145 55,148 35,130 Z" fill="#badb18"/>
+            <line x1="45" y1="124" x2="90" y2="26" stroke="#6a9a00" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="104" x2="28" y2="72" stroke="#6a9a00" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <div class="brand-text-col">
+          <span class="brand-title">Amanah Bank</span>
+          <span class="brand-tagline">Yang Diabaikan Menjadi Bernilai</span>
+        </div>
+      </footer>
+
+    </main>
+
+  </div><!-- /app-screen -->
+
+</body>
+</html>

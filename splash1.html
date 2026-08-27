@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amanah Bank</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100dvh;
+      background-color: #3a6b00;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .logo-wrap {
+      margin-bottom: clamp(18px, 5vw, 32px);
+    }
+
+    .logo-svg {
+      width: clamp(160px, 55vw, 240px);
+      height: auto;
+    }
+
+    .app-name {
+      font-family: 'Georgia', serif;
+      font-size: clamp(28px, 9vw, 42px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .tagline {
+      font-family: Arial, sans-serif;
+      font-size: clamp(12px, 3.5vw, 16px);
+      color: #d8eab0;
+      margin-bottom: clamp(24px, 7vw, 40px);
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .loading-text {
+      font-family: Arial, sans-serif;
+      font-size: clamp(13px, 3.8vw, 18px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 2px;
+    }
+
+    /* Progress bar */
+    .progress-bar-wrap {
+      width: clamp(120px, 40vw, 200px);
+      height: 4px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 4px;
+      animation: progress 2.5s linear forwards;
+    }
+    @keyframes progress {
+      to { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+        <!-- Leaf dark green -->
+        <g transform="translate(20,10)">
+          <path d="M55,130 C30,110 10,70 25,30 C40,10 80,5 105,25 C130,45 140,90 120,120 C100,145 75,145 55,130 Z" fill="#5a8a00"/>
+          <line x1="65" y1="125" x2="110" y2="28" stroke="#3a6b00" stroke-width="4" stroke-linecap="round"/>
+          <line x1="75" y1="105" x2="48"  y2="75" stroke="#3a6b00" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="83" y1="88"  x2="55"  y2="60" stroke="#3a6b00" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="92" y1="70"  x2="68"  y2="45" stroke="#3a6b00" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="100" y1="52" x2="80"  y2="35" stroke="#3a6b00" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <!-- Leaf yellow-green -->
+        <g transform="translate(10,40)">
+          <path d="M60,140 C35,120 15,80 30,40 C45,15 90,10 115,32 C140,55 145,100 125,130 C105,155 80,155 60,140 Z" fill="#9acd00"/>
+          <line x1="72" y1="135" x2="118" y2="35" stroke="#6a9a00" stroke-width="4" stroke-linecap="round"/>
+          <line x1="82" y1="115" x2="52"  y2="82" stroke="#6a9a00" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="90" y1="96"  x2="62"  y2="65" stroke="#6a9a00" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="99" y1="77"  x2="74"  y2="50" stroke="#6a9a00" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <!-- Bird -->
+        <g transform="translate(120,20)">
+          <ellipse cx="40" cy="70" rx="38" ry="28" fill="#f5f0e0"/>
+          <circle cx="72" cy="50" r="20" fill="#f5f0e0"/>
+          <path d="M88,52 L100,50 L88,56 Z" fill="#e0c060"/>
+          <circle cx="75" cy="47" r="3" fill="#3a6b00"/>
+          <circle cx="75" cy="47" r="1.2" fill="#1a3a00"/>
+          <path d="M5,78 C-10,85 -15,100 0,90 Z" fill="#e8e0cc"/>
+          <path d="M5,82 C-12,92 -18,108 -2,96 Z" fill="#ddd5bb"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="app-name">Amanah Bank</p>
+    <p class="tagline">Yang Diabaikan Menjadi Bernilai</p>
+    <p class="loading-text">LOADING..</p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    // Auto redirect to splash2 after 2.8 seconds
+    setTimeout(() => {
+      window.location.href = 'splash2.html';
+    }, 2800);
+  </script>
+</body>
+</html>

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amanah Bank - Home</title>
+  
+  <!-- Font Awesome CDN (Same as login.html & register.html) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f6f4ea;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CONTAINER ── */
+    .app-screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background-color: #f6f4ea;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── HEADER SECTION ── */
+    .header-wrapper {
+      position: relative;
+      background-color: #2d6a19;
+      padding-bottom: 24px;
+    }
+
+    .top-bar {
+      padding: clamp(16px, 4.5vw, 22px) clamp(14px, 4vw, 20px) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: clamp(42px, 12vw, 48px);
+      height: clamp(42px, 12vw, 48px);
+      border-radius: 50%;
+      background-color: #cbe32d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .user-avatar i {
+      color: #ffffff;
+      font-size: clamp(20px, 6vw, 24px);
+    }
+
+    .greeting-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .greeting-text {
+      font-size: clamp(11px, 3vw, 12.5px);
+      color: #bfe39b;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .username-text {
+      font-size: clamp(14px, 4vw, 16.5px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 3.5vw, 16px);
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: #cbe32d;
+      font-size: clamp(20px, 5.5vw, 24px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* ── SALDO CARD ── */
+    .balance-card {
+      background-color: #f7f6f2;
+      margin: clamp(14px, 4vw, 18px) clamp(14px, 4vw, 20px) 0;
+      border-radius: 16px;
+      padding: clamp(12px, 3.5vw, 16px) clamp(16px, 4.5vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 5;
+    }
+
+    .balance-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .balance-label {
+      font-size: clamp(12px, 3.2vw, 13.5px);
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 2px;
+    }
+
+    .balance-value {
+      font-size: clamp(20px, 5.8vw, 25px);
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: -0.4px;
+    }
+
+    .eye-toggle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333333;
+      font-size: clamp(22px, 6vw, 26px);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .eye-toggle-btn:active {
+      transform: scale(0.9);
+      color: #2d6a19;
+    }
+
+    /* ── WAVE BACKGROUND ── */
+    .wave-bg-container {
+      position: absolute;
+      bottom: -45px;
+      left: 0;
+      width: 100%;
+      height: 65px;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wave-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ── MAIN SCROLL CONTENT ── */
+    .main-content {
+      flex: 1;
+      position: relative;
+      z-index: 10;
+      padding-bottom: 90px;
+    }
+
+    /* ── MENU CARD (6 ITEMS) ── */
+    .menu-card {
+      background-color: #f7f6f2;
+      margin: clamp(12px, 3.5vw, 16px) clamp(14px, 4vw, 20px) 0;
+      border-radius: 18px;
+      border: 1.5px solid #e2ded4;
+      padding: clamp(16px, 4.5vw, 20px) clamp(10px, 3vw, 14px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      position: relative;
+      z-index: 10;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: clamp(14px, 4vw, 18px);
+      column-gap: clamp(6px, 2vw, 12px);
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-icon-box {
+      width: clamp(64px, 18.5vw, 76px);
+      height: clamp(64px, 18.5vw, 76px);
+      background-color: #badb18;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .menu-item:active .menu-icon-box {
+      transform: scale(0.93);
+    }
+
+    .menu-icon-svg {
+      width: 68%;
+      height: 68%;
+      display: block;
+    }
+
+    .menu-label {
+      font-size: clamp(11.5px, 3.2vw, 13px);
+      font-weight: 700;
+      color: #1f1f1f;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* ── PRODUCT GRID (2 COLUMNS) ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(10px, 3vw, 14px);
+      padding: clamp(14px, 4vw, 18px) clamp(14px, 4vw, 20px) 0;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border: 1.5px solid #dedbd2;
+      border-radius: 16px;
+      padding: 9px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:active {
+      transform: scale(0.97);
+    }
+
+    .product-img-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 0.95;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #eee;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 8px 4px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: clamp(12.5px, 3.5vw, 14px);
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .product-desc {
+      font-size: clamp(10px, 2.7vw, 11px);
+      color: #555555;
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-size: clamp(12.5px, 3.5vw, 14px);
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-top: 6px;
+    }
+
+    /* ── FLOATING BOTTOM NAVBAR ── */
+    .bottom-nav-container {
+      position: fixed;
+      bottom: clamp(10px, 2.5vh, 16px);
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+      pointer-events: none;
+      padding: 0 16px;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 440px;
+      background-color: #286b16;
+      border-radius: 8px;
+      height: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 3px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      align-items: stretch;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      padding: 0;
+    }
+
+    .nav-tab i {
+      color: #ffffff;
+      font-size: 21px;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background-color: #badb18;
+    }
+
+    .nav-tab.active i {
+      color: #ffffff;
+      font-size: 22px;
+    }
+
+    .nav-tab:not(.active):active i {
+      transform: scale(0.88);
+    }
+
+    /* ── OPTIONS MENU DIALOG / POPUP ── */
+    .options-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      z-index: 2000;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 60px 16px 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .options-backdrop.show {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .options-popup {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .options-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px 14px 6px;
+      border-bottom: 1px solid #ededed;
+      cursor: pointer;
+    }
+
+    .options-user-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .options-user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #f7f6ec;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .options-user-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .options-user-right i {
+      color: #777777;
+      font-size: 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      padding: 6px 0;
+    }
+
+    .options-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333333;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .options-item:active, .options-item:hover {
+      background-color: #f4f4f2;
+    }
+
+    .options-item i {
+      font-size: 16px;
+      color: #444444;
+      width: 20px;
+      text-align: center;
+    }
+
+    .options-help-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 10px;
+      border-top: 1px solid #ededed;
+      margin-top: 4px;
+    }
+
+    .btn-help-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2d6a19;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .btn-help-center:active {
+      background-color: #f0f5ec;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-screen">
+
+    <!-- ── HEADER & WAVE SECTION ── -->
+    <div class="header-wrapper">
+      
+      <!-- Top Bar: Avatar, Greeting, Notifications & Menu -->
+      <div class="top-bar">
+        <div class="user-info" onclick="window.location.href='profile.html'" style="cursor: pointer;" title="Lihat Profil">
+          <div class="user-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="greeting-col">
+            <span class="greeting-text">Selamat Datang</span>
+            <span class="username-text">Muhammad Hasbi Azis</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="action-btn" aria-label="Notifikasi" onclick="window.location.href='notifikasi.html'">
+            <i class="fa-solid fa-bell"></i>
+          </button>
+          <button class="action-btn" aria-label="Menu Opsi" onclick="openOptionsMenu()">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Saldo Card -->
+      <div class="balance-card">
+        <div class="balance-left">
+          <span class="balance-label">Saldo Anda</span>
+          <span class="balance-value" id="balanceText">Rp. 500.000,-</span>
+        </div>
+        <button class="eye-toggle-btn" id="eyeBtn" onclick="toggleBalance()" aria-label="Sembunyikan atau tampilkan saldo">
+          <i class="fa-regular fa-eye" id="eyeIcon"></i>
+        </button>
+      </div>
+
+      <!-- Wave Background SVG -->
+      <div class="wave-bg-container">
+        <svg class="wave-svg" viewBox="0 0 500 80" preserveAspectRatio="none">
+          <path d="M0,0 L500,0 L500,60 Q340,75 220,38 Q100,6 0,28 Z" fill="#2d6a19" />
+        </svg>
+      </div>
+
+    </div><!-- /header-wrapper -->
+
+    <!-- ── MAIN SCROLLABLE CONTENT ── -->
+    <div class="main-content">
+
+      <!-- ── 6 MENU ICONS CARD ── -->
+      <div class="menu-card">
+        <div class="menu-grid">
+
+          <!-- 1. Jual Sampah -->
+          <div class="menu-item" onclick="handleMenuClick('Jual Sampah')">
+            <div class="menu-icon-box">
+              <svg class="menu-icon-svg" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- House Silhouette -->
+                <path d="M27 6L7 22h6v24h28V22h6L27 6z" fill="#255811"/>
+                <!-- Lime Circle Cutout -->
+                <circle cx="27" cy="32" r="8.5" fill="#badb18"/>
+                <!-- 3-Arrow Recycle Symbol -->
+                <g fill="#255811">
+                  <!-- Arrow 1 (Top) -->
+                  <path d="M27 25.5l2.2 3.2h-1.6c0 1.8-1.5 3.3-3.3 3.3-.4 0-.7-.1-1-.2l-.7 1.4c.5.2 1.1.3 1.7.3 2.6 0 4.7-2.1 4.7-4.8H30.5L27 25.5z"/>
+                  <!-- Arrow 2 (Bottom Right) -->
+                  <path d="M30.8 33.8l-.8-3.8-1.2 1c-1.5-1-3.6-.6-4.6.9-.2.3-.4.7-.5 1.1l1.5.5c.1-.3.2-.5.4-.8 1.5-2.2 4.6-2.8 6.8-1.3l-1.6 2.4z"/>
+                  <!-- Arrow 3 (Bottom Left) -->
+                  <path d="M23.2 33.8l-1.4-3.6-1.2 1.1c.2-.5.5-1 1-1.3 1.5-1.1 3.6-.8 4.7.7l1.3-.9c-1.8-2.3-5.1-2.8-7.4-1-.6.5-1.1 1.2-1.4 2l-1.4-1.2.8 4.2h4.8z"/>
+                </g>
+              </svg>
+            </div>
+            <span class="menu-label">Jual Sampah</span>
+          </div>
+
+          <!-- 2. Tabungan -->
+          <div class="menu-item" onclick="handleMenuClick('Tabungan')">
+            <div class="menu-icon-box">
+              <svg class="menu-icon-svg" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Back notes -->
+                <path d="M13 13h25c1.8 0 3 1.2 3 3v3H10v-3c0-1.8 1.2-3 3-3z" fill="#1b430d" opacity="0.6"/>
+                <path d="M16 9h19c1.5 0 2.5 1 2.5 2.2v2.5H13.5v-2.5c0-1.2 1-2.2 2.5-2.2z" fill="#1b430d" opacity="0.38"/>
+                <!-- Main Wallet -->
+                <rect x="7.5" y="17" width="39" height="27" rx="6.5" fill="#255811"/>
+                <!-- Clasp / Lock Strap -->
+                <path d="M34 26.5h12.5v8H34a4 4 0 0 1-4-4v0a4 4 0 0 1 4-4z" fill="#183f0a"/>
+                <circle cx="36" cy="30.5" r="2.2" fill="#badb18"/>
+              </svg>
+            </div>
+            <span class="menu-label">Tabungan</span>
+          </div>
+
+          <!-- 3. Pasar -->
+          <div class="menu-item" onclick="handleMenuClick('Pasar')">
+            <div class="menu-icon-box">
+              <svg class="menu-icon-svg" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Basket Handle -->
+                <path d="M27 8c-6.8 0-12.5 5.5-12.5 12.5h5C19.5 16.5 22.8 13 27 13s7.5 3.5 7.5 7.5h5C39.5 13.5 33.8 8 27 8z" fill="#255811"/>
+                <!-- Basket Rim -->
+                <rect x="6.5" y="19" width="41" height="6" rx="3" fill="#255811"/>
+                <!-- Basket Body -->
+                <path d="M9.5 24l3.5 20c.5 2.5 2.5 4 5 4h18c2.5 0 4.5-1.5 5-4L44.5 24H9.5z" fill="#255811"/>
+                <!-- Vertical Slats Cutout in Lime -->
+                <rect x="17" y="28" width="3.6" height="15" rx="1.8" fill="#badb18"/>
+                <rect x="25.2" y="28" width="3.6" height="15" rx="1.8" fill="#badb18"/>
+                <rect x="33.4" y="28" width="3.6" height="15" rx="1.8" fill="#badb18"/>
+              </svg>
+            </div>
+            <span class="menu-label">Pasar</span>
+          </div>
+
+          <!-- 4. Program -->
+          <div class="menu-item" onclick="handleMenuClick('Program')">
+            <div class="menu-icon-box">
+              <svg class="menu-icon-svg" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Gear Cog Above -->
+                <g transform="translate(17, 7)">
+                  <path d="M10 0l1.3 2.9 3.1-.4.9 3 2.8 1.4-.4 3.1 2.2 2.2-1.5 2.7 1.4 2.8-2.4 2-.4 3.1-3 .9-.4 3.1-3.1-.4-2.1 2.2-2.7-1.5-2.8 1.4-2-2.4-3.1-.4-.9-3-2.8-1.4.4-3.1-2.2-2.2 1.5-2.7-1.4-2.8 2.4-2 .4-3.1 3-.9.4-3.1 3.1.4 2.1-2.2 2.7 1.5 2.8-1.4 2 2.4z" fill="#255811"/>
+                  <circle cx="10" cy="10" r="4.5" fill="#badb18"/>
+                </g>
+                <!-- Hand Supporting Below -->
+                <path d="M9 34l11-8c1.6-1.2 3.8-1 5.2.4l4.2 4.2h12.6c2.2 0 4 1.8 4 4 0 1.8-1.2 3.4-2.9 3.8L32 43.5c-2.2.8-4.6.4-6.5-.9l-16.5-9V34z" fill="#255811"/>
+              </svg>
+            </div>
+            <span class="menu-label">Program</span>
+          </div>
+
+          <!-- 5. Galeri -->
+          <div class="menu-item" onclick="handleMenuClick('Galeri')">
+            <div class="menu-icon-box">
+              <svg class="menu-icon-svg" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Rounded Frame -->
+                <rect x="7" y="8" width="40" height="38" rx="9" fill="#255811"/>
+                <!-- Sun Circle in Lime -->
+                <circle cx="18" cy="20" r="4.5" fill="#badb18"/>
+                <!-- Mountains in Lime -->
+                <path d="M11 40l10-13 7 9 5-6 10 10H11z" fill="#badb18"/>
+              </svg>
+            </div>
+            <span class="menu-label">Galeri</span>
+          </div>
+
+          <!-- 6. Berita -->
+          <div class="menu-item" onclick="handleMenuClick('Berita')">
+            <div class="menu-icon-box">
+              <svg class="menu-icon-svg" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Newspaper Base -->
+                <rect x="7" y="8" width="40" height="38" rx="7" fill="#255811"/>
+                <!-- BERITA Top Header Box -->
+                <rect x="11.5" y="12.5" width="31" height="10" rx="3" fill="#badb18"/>
+                <text x="27" y="19.8" fill="#255811" font-size="6.5" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" letter-spacing="0.5">BERITA</text>
+                <!-- Newspaper Columns -->
+                <rect x="11.5" y="26.5" width="13" height="13.5" rx="2" fill="#badb18"/>
+                <rect x="27.5" y="26.5" width="15" height="2.8" rx="1.4" fill="#badb18"/>
+                <rect x="27.5" y="32" width="15" height="2.8" rx="1.4" fill="#badb18"/>
+                <rect x="27.5" y="37.2" width="10" height="2.8" rx="1.4" fill="#badb18"/>
+              </svg>
+            </div>
+            <span class="menu-label">Berita</span>
+          </div>
+
+        </div>
+      </div><!-- /menu-card -->
+
+      <!-- ── 2-COLUMN PRODUCT CARDS GRID ── -->
+      <div class="product-grid">
+
+        <!-- Card 1: Pot Tanaman Botol -->
+        <div class="product-card" onclick="handleProductClick('Pot Tanaman Botol')">
+          <div class="product-img-wrapper">
+            <img class="product-img" src="../image/dumi1.jpg" alt="Pot Tanaman Botol" onerror="this.onerror=null; this.src='/image/dumi1.jpg';" />
+          </div>
+          <div class="product-info">
+            <div class="product-title">Pot Tanaman Botol</div>
+            <div class="product-desc">Deskripsi Terkait Produk daur ulang</div>
+            <div class="product-price">Rp 15.000</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Mainan Anak-anak -->
+        <div class="product-card" onclick="handleProductClick('Mainan Anak-anak')">
+          <div class="product-img-wrapper">
+            <img class="product-img" src="../image/dumi2.jpg" alt="Mainan Anak-anak" onerror="this.onerror=null; this.src='/image/dumi2.jpg';" />
+          </div>
+          <div class="product-info">
+            <div class="product-title">Mainan Anak-anak</div>
+            <div class="product-desc">Deskripsi Terkait Produk daur ulang</div>
+            <div class="product-price">Rp 18.000</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Kerajinan Tangan -->
+        <div class="product-card" onclick="handleProductClick('Kerajinan Tangan')">
+          <div class="product-img-wrapper">
+            <img class="product-img" src="../image/dumi3.jpg" alt="Kerajinan Tangan" onerror="this.onerror=null; this.src='/image/dumi3.jpg';" />
+          </div>
+          <div class="product-info">
+            <div class="product-title">Kerajinan Tangan</div>
+            <div class="product-desc">Deskripsi Terkait Produk daur ulang</div>
+            <div class="product-price">Rp 25.000</div>
+          </div>
+        </div>
+
+        <!-- Card 4: Hiasan Dinding -->
+        <div class="product-card" onclick="handleProductClick('Hiasan Dinding')">
+          <div class="product-img-wrapper">
+            <img class="product-img" src="../image/dumi4.jpg" alt="Hiasan Dinding" onerror="this.onerror=null; this.src='/image/dumi4.jpg';" />
+          </div>
+          <div class="product-info">
+            <div class="product-title">Hiasan Dinding</div>
+            <div class="product-desc">Deskripsi Terkait Produk daur ulang</div>
+            <div class="product-price">Rp 35.000</div>
+          </div>
+        </div>
+
+      </div><!-- /product-grid -->
+
+    </div><!-- /main-content -->
+
+    <!-- ── FLOATING BOTTOM NAVBAR ── -->
+    <div class="bottom-nav-container">
+      <nav class="bottom-nav">
+        <!-- 1. Home (Active) -->
+        <button class="nav-tab active" id="tab-home" onclick="switchTab('home')" aria-label="Home">
+          <i class="fa-solid fa-house"></i>
+        </button>
+
+        <!-- 2. Chat / Pesan -->
+        <button class="nav-tab" id="tab-chat" onclick="switchTab('chat')" aria-label="Chat">
+          <i class="fa-solid fa-comments"></i>
+        </button>
+
+        <!-- 3. Favorit / Wishlist -->
+        <button class="nav-tab" id="tab-fav" onclick="switchTab('fav')" aria-label="Favorit">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+
+        <!-- 4. Akun / Profil -->
+        <button class="nav-tab" id="tab-profile" onclick="switchTab('profile')" aria-label="Profil Pengguna">
+          <i class="fa-solid fa-circle-user"></i>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ── POPUP DIALOG: OPTIONS MENU ── -->
+    <div class="options-backdrop" id="optionsMenu" onclick="closeOptionsMenu(event)">
+      <div class="options-popup" onclick="event.stopPropagation()">
+        
+        <!-- Header User Profile -->
+        <div class="options-user-row" onclick="window.location.href='profile.html'">
+          <div class="options-user-left">
+            <div class="options-user-avatar">
+              <svg viewBox="0 0 140 140" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="140" height="140" fill="#f7f6ec" />
+                <circle cx="70" cy="46" r="24.5" fill="#badb18" />
+                <path d="M70 79 C42 79 24 94 20 120 C32 135 50 144 70 144 C90 144 108 135 120 120 C116 94 98 79 70 79 Z" fill="#badb18" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-size: 11px; color: #777;">Pengaturan</div>
+              <span class="options-user-name">Muhammad Hasbi Azis</span>
+            </div>
+          </div>
+          <div class="options-user-right">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+
+        <!-- Menu List -->
+        <div class="options-list">
+          <a href="profile.html" class="options-item">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Profil Akun</span>
+          </a>
+
+          <a href="tabungan.html" class="options-item">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Tabungan</span>
+          </a>
+
+          <div class="options-item" onclick="alert('Fitur Ganti Kata Sandi')">
+            <i class="fa-solid fa-key"></i>
+            <span>Ganti Kata Sandi</span>
+          </div>
+
+          <a href="tabungan.html" class="options-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Riwayat Transaksi</span>
+          </a>
+
+          <a href="notifikasi.html" class="options-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifikasi</span>
+          </a>
+
+          <div class="options-item" onclick="alert('Bahasa: Bahasa Indonesia')">
+            <i class="fa-solid fa-globe"></i>
+            <span>Bahasa</span>
+          </div>
+
+          <div class="options-item" onclick="alert('Amanah Bank v1.0.0 (2026)')">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Tentang Aplikasi</span>
+          </div>
+
+          <a href="login.html" class="options-item" style="color: #d92b3a;">
+            <i class="fa-solid fa-right-from-bracket" style="color: #d92b3a;"></i>
+            <span>Keluar</span>
+          </a>
+        </div>
+
+        <!-- Help Center Footer -->
+        <div class="options-help-footer">
+          <div class="btn-help-center" onclick="alert('Hubungi Customer Care Amanah Bank')">
+            <i class="fa-solid fa-headset"></i>
+            <span>Pusat Bantuan</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /app-screen -->
+
+  <script>
+    // ── Toggle Saldo (Show/Hide) ──
+    let isBalanceShown = true;
+    const originalBalance = 'Rp. 500.000,-';
+    const hiddenBalance = 'Rp. ●●●.●●●,-';
+
+    function toggleBalance() {
+      isBalanceShown = !isBalanceShown;
+      const textEl = document.getElementById('balanceText');
+      const iconEl = document.getElementById('eyeIcon');
+
+      if (isBalanceShown) {
+        textEl.textContent = originalBalance;
+        iconEl.className = 'fa-regular fa-eye';
+      } else {
+        textEl.textContent = hiddenBalance;
+        iconEl.className = 'fa-regular fa-eye-slash';
+      }
+    }
+
+    // ── Bottom Navigation Tab Switching ──
+    const tabs = ['home', 'chat', 'fav', 'profile'];
+    function switchTab(selectedTab) {
+      if (selectedTab === 'profile') {
+        window.location.href = 'profile.html';
+        return;
+      }
+      if (selectedTab === 'fav') {
+        window.location.href = 'favorit.html';
+        return;
+      }
+      tabs.forEach(tabId => {
+        const btn = document.getElementById('tab-' + tabId);
+        if (btn) {
+          if (tabId === selectedTab) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+      });
+    }
+
+    // ── Options Menu Dialog ──
+    function openOptionsMenu() {
+      document.getElementById('optionsMenu').classList.add('show');
+    }
+
+    function closeOptionsMenu(event) {
+      document.getElementById('optionsMenu').classList.remove('show');
+    }
+
+    // ── Menu and Product Click Handlers ──
+    function handleMenuClick(name) {
+      if (name === 'Jual Sampah') {
+        window.location.href = 'jual_sampah.html';
+        return;
+      }
+      if (name === 'Tabungan') {
+        window.location.href = 'tabungan.html';
+        return;
+      }
+      if (name === 'Pasar') {
+        window.location.href = 'pasar.html';
+        return;
+      }
+      console.log('Menu diklik:', name);
+    }
+
+    function handleProductClick(title) {
+      window.location.href = 'pasar.html';
+    }
+  </script>
+
+</body>
+</html>
+

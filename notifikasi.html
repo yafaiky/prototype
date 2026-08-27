@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amanah Bank - Notifikasi</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f6f4ea;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CONTAINER ── */
+    .app-screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background-color: #f6f4ea;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── TOP HEADER SECTION ── */
+    .header-wrapper {
+      position: relative;
+      background-color: #2d6a19;
+      padding: clamp(16px, 4.5vw, 22px) clamp(16px, 5vw, 24px) clamp(22px, 5.5vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-bell-icon {
+      color: #badb18;
+      font-size: clamp(22px, 6vw, 26px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-title {
+      color: #ffffff;
+      font-size: clamp(19px, 5.2vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .options-toggle-btn {
+      background: none;
+      border: none;
+      color: #badb18;
+      font-size: clamp(22px, 6vw, 26px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .options-toggle-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* ── WAVE CURVED DIVIDER ── */
+    .wave-bg-container {
+      position: absolute;
+      bottom: -22px;
+      left: 0;
+      width: 100%;
+      height: 26px;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wave-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ── NOTIFICATION LIST ── */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      padding: clamp(16px, 4vw, 20px) clamp(16px, 4.5vw, 20px) 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .notif-card {
+      background-color: #f7f6f2;
+      border: 1.2px solid #dedbd2;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .notif-card:active {
+      transform: scale(0.98);
+      background-color: #f0f0ec;
+    }
+
+    /* Category Icon Circles */
+    .notif-icon-circle {
+      width: clamp(40px, 11vw, 46px);
+      height: clamp(40px, 11vw, 46px);
+      border-radius: 50%;
+      background-color: #2d6a19;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .notif-icon-circle svg,
+    .notif-icon-circle i {
+      color: #badb18;
+      font-size: 20px;
+    }
+
+    .notif-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 3px;
+    }
+
+    .notif-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-category {
+      font-size: clamp(14px, 3.8vw, 15.5px);
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.2;
+    }
+
+    .notif-time {
+      font-size: clamp(10px, 2.7vw, 11px);
+      color: #777777;
+      font-weight: 500;
+    }
+
+    .notif-message {
+      font-size: clamp(11.5px, 3.1vw, 12.8px);
+      color: #333333;
+      line-height: 1.38;
+      font-weight: 500;
+    }
+
+    /* ── FLOATING BOTTOM NAVBAR ── */
+    .bottom-nav-container {
+      position: fixed;
+      bottom: clamp(10px, 2.5vh, 16px);
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 999;
+      pointer-events: none;
+      padding: 0 16px;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 440px;
+      background-color: #286b16;
+      border-radius: 8px;
+      height: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 3px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      align-items: stretch;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      padding: 0;
+    }
+
+    .nav-tab i {
+      color: #ffffff;
+      font-size: 21px;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background-color: #badb18;
+    }
+
+    .nav-tab.active i {
+      color: #ffffff;
+      font-size: 22px;
+    }
+
+    .nav-tab:not(.active):active i {
+      transform: scale(0.88);
+    }
+
+    /* ── OPTIONS MENU DIALOG / POPUP ── */
+    .options-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      z-index: 2000;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 60px 16px 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .options-backdrop.show {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .options-popup {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* User Profile Bar inside Option Menu */
+    .options-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px 14px 6px;
+      border-bottom: 1px solid #ededed;
+      cursor: pointer;
+    }
+
+    .options-user-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .options-user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #f7f6ec;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .options-user-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .options-user-right i {
+      color: #777777;
+      font-size: 14px;
+    }
+
+    /* Menu Items List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      padding: 6px 0;
+    }
+
+    .options-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333333;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .options-item:active, .options-item:hover {
+      background-color: #f4f4f2;
+    }
+
+    .options-item i {
+      font-size: 16px;
+      color: #444444;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Help Center Footer */
+    .options-help-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 10px;
+      border-top: 1px solid #ededed;
+      margin-top: 4px;
+    }
+
+    .btn-help-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2d6a19;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .btn-help-center:active {
+      background-color: #f0f5ec;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-30px);
+      background-color: #1f4213;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-screen">
+
+    <!-- ── TOP HEADER SECTION ── -->
+    <header class="header-wrapper">
+      
+      <div class="header-left">
+        <div class="header-bell-icon">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <h1 class="header-title">Notifikasi</h1>
+      </div>
+
+      <div class="header-right">
+        <button class="options-toggle-btn" onclick="openOptionsMenu()" aria-label="Menu Opsi">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </div>
+
+      <!-- Bottom Curve SVG -->
+      <div class="wave-bg-container">
+        <svg class="wave-svg" viewBox="0 0 500 40" preserveAspectRatio="none">
+          <path d="M0,0 L500,0 Q250,35 0,0 Z" fill="#2d6a19" />
+        </svg>
+      </div>
+
+    </header><!-- /header-wrapper -->
+
+    <!-- ── NOTIFICATION LIST ── -->
+    <main class="main-content">
+
+      <!-- Notif 1: Amanah Bank Pencairan -->
+      <div class="notif-card" onclick="showToast('Notifikasi pencairan dana dibuka')">
+        <div class="notif-icon-circle">
+          <!-- Amanah Bank Logo Vector -->
+          <svg viewBox="0 0 30 26" width="22" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 22 C2 16 2 8 8 3 C14 8 16 16 12 22 Z" fill="#badb18" />
+            <circle cx="18" cy="8" r="4" fill="#badb18" />
+            <path d="M12 18 C16 12 24 12 28 8 Z" fill="#badb18" />
+          </svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Amanah Bank</span>
+            <span class="notif-time">Hari Ini, 15.00 WIB</span>
+          </div>
+          <p class="notif-message">
+            Hai, Muhammad Hasbi. Saldo Anda Rp300.000 Berhasil dicairkan melalui Bank Mandiri 12********58
+          </p>
+        </div>
+      </div>
+
+      <!-- Notif 2: Penjemputan Akan Tiba -->
+      <div class="notif-card" onclick="window.location.href='dijemput.html'">
+        <div class="notif-icon-circle">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Penjemputan</span>
+            <span class="notif-time">Hari Ini, 09.45 WIB</span>
+          </div>
+          <p class="notif-message">
+            Mobil Penjemputan akan tiba di rumahmu. Pastikan sampah yang ingin diangkut sudah siap ya
+          </p>
+        </div>
+      </div>
+
+      <!-- Notif 3: Penjemputan Jadwal -->
+      <div class="notif-card" onclick="window.location.href='dijemput.html'">
+        <div class="notif-icon-circle">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Penjemputan</span>
+            <span class="notif-time">Hari Ini, 08.35 WIB</span>
+          </div>
+          <p class="notif-message">
+            Jadwal Berhasil ditentukan Pukul 12.00 s/d 14.00 WIB, Mohon Menunggu
+          </p>
+        </div>
+      </div>
+
+      <!-- Notif 4: Pasar Pesanan -->
+      <div class="notif-card" onclick="window.location.href='pasar.html'">
+        <div class="notif-icon-circle">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Pasar</span>
+            <span class="notif-time">Hari Ini, 08.03 WIB</span>
+          </div>
+          <p class="notif-message">
+            Pesananmu Sedang di Proses oleh Amanah Bank Dan akan dikirim paling lambat hari Sabtu, 29/08/2026
+          </p>
+        </div>
+      </div>
+
+      <!-- Notif 5: Berita Kementerian -->
+      <div class="notif-card" onclick="showToast('Membuka detail berita')">
+        <div class="notif-icon-circle">
+          <i class="fa-solid fa-newspaper"></i>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Berita</span>
+            <span class="notif-time">Kemarin, 16.55 WIB</span>
+          </div>
+          <p class="notif-message">
+            Amanah Bank melakukan Kerja Sama dalam Hal Pengolahan Limbah Plastik denegan Kementrian Lingkungan Hidup
+          </p>
+        </div>
+      </div>
+
+      <!-- Notif 6: Berita Bantar Gebang -->
+      <div class="notif-card" onclick="showToast('Membuka detail berita')">
+        <div class="notif-icon-circle">
+          <i class="fa-solid fa-newspaper"></i>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Berita</span>
+            <span class="notif-time">Kemarin, 12.35 WIB</span>
+          </div>
+          <p class="notif-message">
+            Atasi Penumpukan sampah di bantar gebang, Amanah Bank membuat program pilah sampah yang bisa didaur ulang
+          </p>
+        </div>
+      </div>
+
+      <!-- Notif 7: Program Kemerdekaan -->
+      <div class="notif-card" onclick="showToast('Membuka detail program')">
+        <div class="notif-icon-circle">
+          <i class="fa-solid fa-gear"></i>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Program</span>
+            <span class="notif-time">Senin, 17/08/2026</span>
+          </div>
+          <p class="notif-message">
+            Hari Kemerdekaan, di Merdeka ini, Amanah Bank Melakukan pengolahan sampah Agar kota kita merdeka dari Sampah
+          </p>
+        </div>
+      </div>
+
+      <!-- Notif 8: Amanah Bank Dirgahayu -->
+      <div class="notif-card" onclick="showToast('Notifikasi Amanah Bank dibuka')">
+        <div class="notif-icon-circle">
+          <!-- Amanah Bank Logo Vector -->
+          <svg viewBox="0 0 30 26" width="22" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 22 C2 16 2 8 8 3 C14 8 16 16 12 22 Z" fill="#badb18" />
+            <circle cx="18" cy="8" r="4" fill="#badb18" />
+            <path d="M12 18 C16 12 24 12 28 8 Z" fill="#badb18" />
+          </svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-top-row">
+            <span class="notif-category">Amanah Bank</span>
+            <span class="notif-time">Senin, 17/08/2026</span>
+          </div>
+          <p class="notif-message">
+            Dirgahayu Republik Indonesia! Kemerdekaan sejati bukan hanya bebas dari penjajahan, tetapi juga bebas dari krisis sampah.
+          </p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ── FLOATING BOTTOM NAVBAR ── -->
+    <div class="bottom-nav-container">
+      <nav class="bottom-nav">
+        <!-- 1. Home -->
+        <button class="nav-tab active" id="tab-home" onclick="window.location.href='home.html'" aria-label="Home">
+          <i class="fa-solid fa-house"></i>
+        </button>
+
+        <!-- 2. Chat / Pesan -->
+        <button class="nav-tab" id="tab-chat" onclick="showToast('Fitur Pesan segera hadir')" aria-label="Chat">
+          <i class="fa-solid fa-comments"></i>
+        </button>
+
+        <!-- 3. Favorit / Wishlist -->
+        <button class="nav-tab" id="tab-fav" onclick="window.location.href='favorit.html'" aria-label="Favorit">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+
+        <!-- 4. Akun / Profil -->
+        <button class="nav-tab" id="tab-profile" onclick="window.location.href='profile.html'" aria-label="Profil Pengguna">
+          <i class="fa-solid fa-circle-user"></i>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ── POPUP DIALOG: OPTIONS MENU ── -->
+    <div class="options-backdrop" id="optionsMenu" onclick="closeOptionsMenu(event)">
+      <div class="options-popup" onclick="event.stopPropagation()">
+        
+        <!-- Header User Profile -->
+        <div class="options-user-row" onclick="window.location.href='profile.html'">
+          <div class="options-user-left">
+            <div class="options-user-avatar">
+              <svg viewBox="0 0 140 140" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="140" height="140" fill="#f7f6ec" />
+                <circle cx="70" cy="46" r="24.5" fill="#badb18" />
+                <path d="M70 79 C42 79 24 94 20 120 C32 135 50 144 70 144 C90 144 108 135 120 120 C116 94 98 79 70 79 Z" fill="#badb18" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-size: 11px; color: #777;">Pengaturan</div>
+              <span class="options-user-name">Muhammad Hasbi Azis</span>
+            </div>
+          </div>
+          <div class="options-user-right">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+
+        <!-- Menu List -->
+        <div class="options-list">
+          <a href="profile.html" class="options-item">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Profil Akun</span>
+          </a>
+
+          <a href="tabungan.html" class="options-item">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Tabungan</span>
+          </a>
+
+          <div class="options-item" onclick="showToast('Fitur Ganti Kata Sandi')">
+            <i class="fa-solid fa-key"></i>
+            <span>Ganti Kata Sandi</span>
+          </div>
+
+          <a href="tabungan.html" class="options-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Riwayat Transaksi</span>
+          </a>
+
+          <a href="notifikasi.html" class="options-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifikasi</span>
+          </a>
+
+          <div class="options-item" onclick="showToast('Bahasa: Bahasa Indonesia')">
+            <i class="fa-solid fa-globe"></i>
+            <span>Bahasa</span>
+          </div>
+
+          <div class="options-item" onclick="showToast('Amanah Bank v1.0.0 (2026)')">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Tentang Aplikasi</span>
+          </div>
+
+          <a href="login.html" class="options-item" style="color: #d92b3a;">
+            <i class="fa-solid fa-right-from-bracket" style="color: #d92b3a;"></i>
+            <span>Keluar</span>
+          </a>
+        </div>
+
+        <!-- Help Center Footer -->
+        <div class="options-help-footer">
+          <div class="btn-help-center" onclick="showToast('Hubungi Customer Care Amanah Bank')">
+            <i class="fa-solid fa-headset"></i>
+            <span>Pusat Bantuan</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <i class="fa-solid fa-circle-check" style="color: #badb18;"></i>
+      <span id="toastMsg">Berhasil diperbarui</span>
+    </div>
+
+  </div><!-- /app-screen -->
+
+  <script>
+    function openOptionsMenu() {
+      document.getElementById('optionsMenu').classList.add('show');
+    }
+
+    function closeOptionsMenu(event) {
+      document.getElementById('optionsMenu').classList.remove('show');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>

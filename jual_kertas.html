@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amanah Bank - Sampah Kertas</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f6f4ea;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CONTAINER ── */
+    .app-screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background-color: #2d6a19;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── HEADER ── */
+    .header-bar {
+      padding: clamp(16px, 4.5vw, 22px) clamp(16px, 5vw, 24px) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: clamp(20px, 5.5vw, 24px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 50%;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      z-index: 2;
+    }
+
+    .back-btn:active {
+      transform: scale(0.9);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .header-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: clamp(18px, 4.8vw, 20.5px);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+    }
+
+    .header-placeholder {
+      width: 36px;
+      height: 36px;
+      visibility: hidden;
+    }
+
+    /* ── MAIN ILLUSTRATION & PRICE AREA ── */
+    .main-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 5vw, 36px) clamp(20px, 6vw, 32px);
+      position: relative;
+      z-index: 10;
+    }
+
+    .illustration-box {
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 1 / 1.05;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(20px, 5vw, 32px);
+    }
+
+    .illustration-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.18));
+    }
+
+    .price-tag {
+      color: #ffffff;
+      font-size: clamp(30px, 8.5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    /* ── BOTTOM ACTIONS SECTION ── */
+    .bottom-actions-wrapper {
+      position: relative;
+      background-color: #f6f4ea;
+      padding: clamp(28px, 7vw, 36px) clamp(20px, 5.5vw, 28px) clamp(28px, 6.5vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    /* Wave transition */
+    .wave-divider {
+      position: absolute;
+      top: -28px;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      pointer-events: none;
+    }
+
+    .wave-divider svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn-action-primary {
+      width: 100%;
+      padding: clamp(14px, 4vw, 17px);
+      background-color: #2e6e14;
+      color: #ffffff;
+      font-size: clamp(14.5px, 4vw, 16px);
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(46, 110, 20, 0.25);
+    }
+
+    .btn-action-primary:active {
+      background-color: #23540f;
+      transform: scale(0.98);
+    }
+
+    .btn-action-secondary {
+      width: 100%;
+      padding: clamp(13px, 3.8vw, 16px);
+      background-color: #ededed;
+      color: #1a1a1a;
+      font-size: clamp(14.5px, 4vw, 16px);
+      font-weight: 600;
+      border: 1px solid #dedbd2;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-action-secondary:active {
+      background-color: #dedede;
+      transform: scale(0.98);
+    }
+
+    /* ── UPLOAD MODAL ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 24px 20px 32px;
+      box-shadow: 0 -6px 26px rgba(0,0,0,0.2);
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #888888;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .preview-box {
+      width: 100%;
+      height: 180px;
+      border-radius: 14px;
+      border: 2px dashed #c0bcae;
+      background-color: #f7f6f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-placeholder i {
+      font-size: 36px;
+      color: #2d6a19;
+    }
+
+    .preview-placeholder span {
+      font-size: 13.5px;
+      color: #555555;
+      font-weight: 500;
+    }
+
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333333;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      border: 1.5px solid #dedbd2;
+      border-radius: 10px;
+      background-color: #f9f9f7;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: #2d6a19;
+      background-color: #ffffff;
+    }
+
+    /* ── TOAST NOTIFICATION ── */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-30px);
+      background-color: #1f4213;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-screen">
+
+    <!-- ── TOP BAR ── -->
+    <header class="header-bar">
+      <button class="back-btn" onclick="window.location.href='jual_sampah.html'" aria-label="Kembali">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <h1 class="header-title">Sampah Kertas</h1>
+      <div class="header-placeholder"></div>
+    </header>
+
+    <!-- ── MAIN BODY WITH ILLUSTRATION & PRICE ── -->
+    <main class="main-body">
+      <div class="illustration-box">
+        <!-- High fidelity vector artwork for Sampah Kertas -->
+        <svg viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shadow -->
+          <ellipse cx="120" cy="205" rx="80" ry="10" fill="#000000" opacity="0.14" />
+          
+          <!-- Red/Pink Paper Sheet -->
+          <rect x="76" y="24" width="52" height="66" rx="4" transform="rotate(-10 76 24)" fill="#ff5264" />
+          <!-- Lime Green Paper Sheet -->
+          <rect x="116" y="30" width="56" height="70" rx="4" transform="rotate(8 116 30)" fill="#8fd332" />
+          
+          <!-- Brown Paper Bag -->
+          <path d="M60 74 L164 64 L148 196 L70 196 Z" fill="#d19f6a" />
+          <path d="M148 65 L182 74 L164 196 L148 196 Z" fill="#b37f48" />
+          <path d="M60 74 L70 196 L148 196 L164 64 Z" fill="#c69460" />
+          <!-- Jagged Top Serrations -->
+          <path d="M60 74 l7 -4 l7 4 l7 -4 l7 4 l7 -4 l7 4 l7 -4 l7 4 l7 -4 l7 4 l7 -4 l7 4 l7 -4 l7 4 l7 -4 l7 4 l7 -4 l7 4" stroke="#b37f48" stroke-width="2" fill="none" />
+
+          <!-- Origami Paper Airplane -->
+          <g transform="translate(90, 78)">
+            <!-- Main Fuselage -->
+            <path d="M0 72 L110 28 L24 98 Z" fill="#ff5264" />
+            <!-- Top Wing -->
+            <path d="M0 72 L110 28 L50 48 Z" fill="#ff7686" />
+            <!-- Under Wing Shadow -->
+            <path d="M24 98 L110 28 L38 104 Z" fill="#d92e42" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="price-tag">Rp3.000/kg</div>
+    </main>
+
+    <!-- ── BOTTOM ACTIONS ── -->
+    <footer class="bottom-actions-wrapper">
+      <!-- Wave SVG -->
+      <div class="wave-divider">
+        <svg viewBox="0 0 500 40" preserveAspectRatio="none">
+          <path d="M0,0 L500,0 Q250,38 0,0 Z" fill="#2d6a19" />
+        </svg>
+      </div>
+
+      <button class="btn-action-primary" onclick="window.location.href='unggah_foto.html'">
+        <i class="fa-solid fa-camera"></i>
+        <span>Unggah Foto Sampah</span>
+      </button>
+
+      <button class="btn-action-secondary" onclick="window.location.href='jual_sampah.html'">
+        Batal
+      </button>
+
+      <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleFileSelected(event)" />
+    </footer>
+
+    <!-- ── UPLOAD MODAL ── -->
+    <div class="modal-backdrop" id="uploadModal" onclick="closeUploadModal(event)">
+      <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 class="modal-title">Jual Sampah Kertas</h3>
+          <button class="modal-close-btn" onclick="closeUploadModal()" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="preview-box" id="previewContainer" onclick="triggerFileInput()">
+          <div class="preview-placeholder" id="previewPlaceholder">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Ketuk untuk memilih foto sampah</span>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <label class="input-label" for="weightInput">Perkiraan Berat (kg)</label>
+          <input class="input-field" type="number" id="weightInput" placeholder="Contoh: 5" value="1" oninput="calculateTotal()" />
+        </div>
+
+        <div class="input-row" style="margin-bottom: 20px;">
+          <label class="input-label">Estimasi Pendapatan</label>
+          <div style="font-size: 18px; font-weight: 800; color: #2d6a19;" id="totalEstimate">Rp 3.000</div>
+        </div>
+
+        <button class="btn-action-primary" onclick="submitTransaction()">
+          Konfirmasi Penjualan
+        </button>
+      </div>
+    </div>
+
+    <!-- ── TOAST NOTIFICATION ── -->
+    <div class="toast" id="toast">
+      <i class="fa-solid fa-circle-check" style="color: #badb18;"></i>
+      <span id="toastMsg">Foto berhasil diunggah!</span>
+    </div>
+
+  </div><!-- /app-screen -->
+
+  <script>
+    const pricePerKg = 3000;
+
+    function openUploadModal() {
+      document.getElementById('uploadModal').classList.add('show');
+    }
+
+    function closeUploadModal(event) {
+      document.getElementById('uploadModal').classList.remove('show');
+    }
+
+    function triggerFileInput() {
+      document.getElementById('fileInput').click();
+    }
+
+    function handleFileSelected(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const container = document.getElementById('previewContainer');
+          container.innerHTML = `<img src="${e.target.result}" alt="Preview Sampah" />`;
+          showToast('Foto berhasil dimuat');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function calculateTotal() {
+      const weight = parseFloat(document.getElementById('weightInput').value) || 0;
+      const total = weight * pricePerKg;
+      document.getElementById('totalEstimate').textContent = 'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    function submitTransaction() {
+      closeUploadModal();
+      showToast('Permintaan jual sampah berhasil dikirim!');
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 1500);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>
